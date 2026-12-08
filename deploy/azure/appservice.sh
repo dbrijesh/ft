@@ -45,6 +45,9 @@ az webapp config appsettings set -g "$RG" -n "$APP" -o none --settings \
   ENV=prod DATA_DIR=/home/data SQLITE_JOURNAL_MODE=DELETE SECRET_KEY="$SECRET_KEY" MFA_REQUIRED=false SEED_PASSWORD="$DEMO_PASSWORD" \
   FRONTEND_ORIGIN="https://$HOST" API_BASE_URL="https://$HOST" SCM_DO_BUILD_DURING_DEPLOYMENT=true \
   WEBSITES_ENABLE_APP_SERVICE_STORAGE=true WEBSITES_CONTAINER_START_TIME_LIMIT=1800 WEBSITES_PORT=8000
+# optional AI: the key from backend/.env goes to an app setting (stored encrypted by Azure; never in the code package)
+AIKEY="$(grep -m1 '^OPENROUTER_API_KEY=.\+' "$ROOT/backend/.env" 2>/dev/null | cut -d= -f2- | tr -d ' ' || true)"
+[ -n "$AIKEY" ] && az webapp config appsettings set -g "$RG" -n "$APP" -o none --settings OPENROUTER_API_KEY="$AIKEY" OPENROUTER_MODEL=anthropic/claude-sonnet-5.5
 # one process: the job scheduler runs inside it. Seeding and demo activity run before the server starts (skipped once done).
 az webapp config set -g "$RG" -n "$APP" -o none --always-on true --http20-enabled true --min-tls-version 1.2 --ftps-state Disabled \
   --startup-file "cd backend && python -m app.seed.startup && exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*'"
