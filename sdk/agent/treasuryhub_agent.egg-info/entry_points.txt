@@ -1,2 +1,0 @@
-[console_scripts]
-treasuryhub-agent = treasuryhub_agent.agent:main

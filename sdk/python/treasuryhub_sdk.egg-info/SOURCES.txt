@@ -1,8 +1,0 @@
-pyproject.toml
-treasuryhub_sdk/__init__.py
-treasuryhub_sdk/client.py
-treasuryhub_sdk.egg-info/PKG-INFO
-treasuryhub_sdk.egg-info/SOURCES.txt
-treasuryhub_sdk.egg-info/dependency_links.txt
-treasuryhub_sdk.egg-info/requires.txt
-treasuryhub_sdk.egg-info/top_level.txt

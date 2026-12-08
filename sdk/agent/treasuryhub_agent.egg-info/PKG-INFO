@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: treasuryhub-agent
-Version: 1.0.0
-Summary: Watches folders and sends files to TreasuryHub (direct, dual_send, shadow_only)
-Requires-Python: >=3.10
-Requires-Dist: treasuryhub-sdk>=1.0
-Requires-Dist: pyyaml>=6

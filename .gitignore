@@ -19,3 +19,4 @@ frontend/playwright-report/
 deploy/azure/.deploy.env
 *.log
 *.tmp.mjs
+*.egg-info/

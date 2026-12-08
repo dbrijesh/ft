@@ -1,2 +1,0 @@
-treasuryhub-sdk>=1.0
-pyyaml>=6
