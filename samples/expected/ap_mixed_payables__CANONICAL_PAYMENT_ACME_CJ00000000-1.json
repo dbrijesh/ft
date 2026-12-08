@@ -1,0 +1,111 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 2,
+  "control_total_minor": 623040,
+  "records": [
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 425000,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Northwind Supply",
+        "routing": "501000004",
+        "account": "4401003001",
+        "address": {
+          "line1": "100 Market Street",
+          "city": "Austin",
+          "state": "TX",
+          "postal": "78701",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 501"
+      },
+      "ach": {
+        "individual_id": "V2001",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "",
+      "card": {
+        "network": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7001",
+          "INV-7002"
+        ]
+      },
+      "end_to_end_id": "IP-V2001",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          2
+        ]
+      }
+    },
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 198040,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Contoso Parts",
+        "routing": "502000003",
+        "account": "4401003002",
+        "address": {
+          "line1": "22 Harbor Road",
+          "city": "Denver",
+          "state": "CO",
+          "postal": "80202",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 502"
+      },
+      "ach": {
+        "individual_id": "V2002",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "",
+      "card": {
+        "network": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7003"
+        ]
+      },
+      "end_to_end_id": "IP-V2002",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          3
+        ]
+      }
+    }
+  ]
+}

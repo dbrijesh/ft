@@ -1,0 +1,27 @@
+{
+  "rows_read": 7,
+  "records": 7,
+  "accepted": 2,
+  "rejected": 5,
+  "control": {
+    "record_count": 7,
+    "rows_read": 7,
+    "amount_total_minor": 156600,
+    "expected_count": null,
+    "expected_amount_minor": 999999,
+    "count_ok": true,
+    "amount_ok": false
+  },
+  "fatal": null,
+  "issues": [
+    "file: control_total",
+    "row 3: routing_valid",
+    "row 4: expression",
+    "row 4: required",
+    "row 5: business_day",
+    "row 7: unique",
+    "row 8: business_day",
+    "row 8: expression",
+    "row 8: required"
+  ]
+}

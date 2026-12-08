@@ -1,0 +1,58 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 1,
+  "control_total_minor": 61275,
+  "records": [
+    {
+      "payment_type": "check",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 61275,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Fabrikam Packaging",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "8 Elm Avenue",
+          "city": "Boston",
+          "state": "MA",
+          "postal": "02108",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V2003"
+      },
+      "check": {
+        "check_number": "60101",
+        "memo": "February packaging"
+      },
+      "wire": {
+        "obi": "February packaging"
+      },
+      "record_indicator": "",
+      "card": {
+        "network": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7004",
+          "INV-7005"
+        ]
+      },
+      "end_to_end_id": "IP-V2003",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          4
+        ]
+      }
+    }
+  ]
+}

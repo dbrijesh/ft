@@ -1,0 +1,24 @@
+{
+  "rows_read": 6,
+  "records": 6,
+  "accepted": 2,
+  "rejected": 4,
+  "control": {
+    "record_count": 6,
+    "rows_read": 6,
+    "amount_total_minor": 39000,
+    "expected_count": null,
+    "expected_amount_minor": null,
+    "count_ok": true,
+    "amount_ok": true
+  },
+  "fatal": null,
+  "issues": [
+    "row 3: routing_valid",
+    "row 4: expression",
+    "row 4: range",
+    "row 4: required",
+    "row 5: business_day",
+    "row 6: required"
+  ]
+}

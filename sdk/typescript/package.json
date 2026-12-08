@@ -1,0 +1,12 @@
+{
+  "name": "@treasuryhub/sdk",
+  "version": "1.0.0",
+  "description": "TreasuryHub SDK for TypeScript and JavaScript (Node 18+ and browsers)",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "optionalDependencies": { "openpgp": "^5.11.0" },
+  "devDependencies": { "typescript": "^5.4.0" }
+}

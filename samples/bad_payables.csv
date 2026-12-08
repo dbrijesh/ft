@@ -1,0 +1,7 @@
+Vendor ID,Vendor Name,Amount,Pay Date,Method,Rec Ind,Routing,Account,Check No,Address,City,State,Zip,Invoice,Memo
+V3001,Valid Vendor,$100.00,12/16/2026,ACH,,501000004,8800001001,,1 Main Street,Austin,TX,78701,INV-1,
+V3002,Bad Routing Co,$100.00,12/16/2026,ACH,,501000005,8800001002,,2 Main Street,Austin,TX,78701,INV-2,
+V3003,No Amount LLC,,12/16/2026,ACH,,502000003,8800001003,,3 Main Street,Austin,TX,78701,INV-3,
+V3004,Weekend Payee,$75.00,12/19/2026,ACH,,501000004,8800001004,,4 Main Street,Austin,TX,78701,INV-4,
+V3005,No Check Number,$60.00,12/16/2026,CHK,,,,,5 Main Street,Austin,TX,78701,INV-5,
+V3006,Unknown Indicator,$55.00,12/16/2026,VISA,Q,,,,6 Main Street,Austin,TX,78701,INV-6,

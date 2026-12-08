@@ -1,0 +1,7 @@
+Vendor ID,Vendor Name,Amount,Pay Date,Method,Routing,Account,Check No,Address,City,State,Zip,Invoice
+V1001,Northwind Supply,"$12,450.00",02/10/2027,ACH,501000004,4401002001,,100 Market Street,Austin,TX,78701,INV-5001;INV-5002
+V1002,Contoso Parts,"$3,210.55",02/10/2027,ACH,502000003,4401002002,,22 Harbor Road,Denver,CO,80202,INV-5003
+V1003,Fabrikam Packaging,"$1,099.99",02/10/2027,CHK,,,50011,8 Elm Avenue,Boston,MA,02108,INV-5004
+V1004,Tailspin Freight,"$27,800.00",02/11/2027,ACH,503000002,4401002004,,640 Runway Drive,Omaha,NE,68102,INV-5005;INV-5006;INV-5007
+V1005,Litware Office,$845.20,02/11/2027,CHK,,,50012,17 Pine Street,Tampa,FL,33602,INV-5008
+V1006,Proseware Labs,"$5,600.00",02/12/2027,ACH,501000004,4401002006,,3 Lab Court,Austin,TX,78702,INV-5009

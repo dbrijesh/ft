@@ -1,0 +1,21 @@
+# local data (SQLite, vault, inbound/outbound) and env
+data/
+data_*/
+backend/.env
+.env
+
+# Python
+backend/.venv/
+__pycache__/
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# deployment secrets and logs
+deploy/azure/.deploy.env
+*.log
+*.tmp.mjs

@@ -1,0 +1,80 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 2,
+  "control_total_minor": 804549,
+  "records": [
+    {
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 404550,
+      "requested_date": "2027-02-10",
+      "creditor": {
+        "name": "Northwind Supply",
+        "routing": "501000004",
+        "account": "5501000001",
+        "iban": "",
+        "bic": "",
+        "bank_name": "Synthetic bank 501"
+      },
+      "end_to_end_id": "PAY-NW01",
+      "remittance": {
+        "invoice_numbers": [
+          "N-100",
+          "N-101",
+          "N-102"
+        ]
+      },
+      "record_type": "payment",
+      "currency": "USD",
+      "payment_type": "ach",
+      "ach": {
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 399999,
+      "requested_date": "2027-02-10",
+      "creditor": {
+        "name": "Contoso Parts",
+        "routing": "502000003",
+        "account": "5501000002",
+        "iban": "",
+        "bic": "",
+        "bank_name": "Synthetic bank 502"
+      },
+      "end_to_end_id": "PAY-CP02",
+      "remittance": {
+        "invoice_numbers": [
+          "C-200"
+        ]
+      },
+      "record_type": "payment",
+      "currency": "USD",
+      "payment_type": "ach",
+      "ach": {
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          4
+        ]
+      }
+    }
+  ]
+}

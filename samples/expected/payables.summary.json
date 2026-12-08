@@ -1,0 +1,17 @@
+{
+  "rows_read": 6,
+  "records": 3,
+  "accepted": 3,
+  "rejected": 0,
+  "control": {
+    "record_count": 3,
+    "rows_read": 6,
+    "amount_total_minor": 2054549,
+    "expected_count": null,
+    "expected_amount_minor": null,
+    "count_ok": true,
+    "amount_ok": true
+  },
+  "fatal": null,
+  "issues": []
+}

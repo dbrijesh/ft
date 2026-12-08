@@ -1,0 +1,11 @@
+Source Column,Target Field,Rule
+PayeeName,Receiver Name,TRIM UPPER
+BankRouting,Receiving DFI,COPY
+BankAcct,DFI Account,COPY
+AmountUSD,Amount,DOLLARS TO CENTS
+PayDate,Effective Date,DATE YYYY-MM-DD
+VendorNo,Individual ID,COPY
+AcctType,Transaction Code,MAP C=22;S=32
+,Entry Description,CONST VENDOR PAY
+,SEC Code,CONST CCD
+PayeeName,Discretionary Data,"SUBSTRING(PAYEE,1,2) IF NOT BLANK ELSE 'XX'"

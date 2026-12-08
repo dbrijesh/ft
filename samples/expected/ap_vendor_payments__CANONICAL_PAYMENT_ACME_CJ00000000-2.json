@@ -1,0 +1,88 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 2,
+  "control_total_minor": 194519,
+  "records": [
+    {
+      "payment_type": "check",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 109999,
+      "requested_date": "2027-02-10",
+      "creditor": {
+        "name": "Fabrikam Packaging",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "8 Elm Avenue",
+          "city": "Boston",
+          "state": "MA",
+          "postal": "02108",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V1003"
+      },
+      "check": {
+        "check_number": "50011"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5004"
+        ]
+      },
+      "end_to_end_id": "AP-V1003",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          4
+        ]
+      }
+    },
+    {
+      "payment_type": "check",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 84520,
+      "requested_date": "2027-02-11",
+      "creditor": {
+        "name": "Litware Office",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "17 Pine Street",
+          "city": "Tampa",
+          "state": "FL",
+          "postal": "33602",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V1005"
+      },
+      "check": {
+        "check_number": "50012"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5008"
+        ]
+      },
+      "end_to_end_id": "AP-V1005",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          6
+        ]
+      }
+    }
+  ]
+}

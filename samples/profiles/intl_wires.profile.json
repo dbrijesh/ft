@@ -1,0 +1,100 @@
+{
+  "name": "International wires (Excel)",
+  "description": "Wires sheet with IBAN, BIC, charges and purpose; produces pain.001.",
+  "definition": {
+    "source": {
+      "kind": "excel",
+      "sheet": "Wires",
+      "header_rows": 1
+    },
+    "fingerprint": {
+      "required_headers": [
+        "Beneficiary",
+        "IBAN",
+        "BIC",
+        "Charges"
+      ]
+    },
+    "target": "iso20022.pain001",
+    "field_mappings": [
+      {
+        "target": "payment_type",
+        "const": "wire_intl"
+      },
+      {
+        "target": "debtor_account_ref",
+        "const": "Operating"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_minor(col('Amount'))"
+      },
+      {
+        "target": "currency",
+        "expr": "upper(trim(col('Currency')))"
+      },
+      {
+        "target": "requested_date",
+        "expr": "parse_date(col('Value Date'), 'YYYY-MM-DD')"
+      },
+      {
+        "target": "creditor.name",
+        "expr": "trim(col('Beneficiary'))"
+      },
+      {
+        "target": "creditor.iban",
+        "expr": "replace(trim(col('IBAN')), ' ', '')"
+      },
+      {
+        "target": "creditor.bic",
+        "expr": "upper(trim(col('BIC')))"
+      },
+      {
+        "target": "creditor.address.country",
+        "expr": "upper(trim(col('Country')))"
+      },
+      {
+        "target": "creditor.address.city",
+        "expr": "trim(col('City'))"
+      },
+      {
+        "target": "wire.charges",
+        "expr": "upper(trim(col('Charges')))"
+      },
+      {
+        "target": "wire.purpose",
+        "expr": "trim(col('Purpose'))"
+      },
+      {
+        "target": "end_to_end_id",
+        "expr": "trim(col('Reference'))"
+      }
+    ],
+    "validations": [
+      {
+        "rule": "iban_valid",
+        "field": "creditor.iban"
+      },
+      {
+        "rule": "bic_valid",
+        "field": "creditor.bic"
+      },
+      {
+        "rule": "in",
+        "field": "wire.charges",
+        "values": [
+          "OUR",
+          "SHA",
+          "BEN"
+        ]
+      },
+      {
+        "rule": "unique",
+        "fields": [
+          "end_to_end_id"
+        ]
+      }
+    ],
+    "error_policy": "reject_rows"
+  }
+}

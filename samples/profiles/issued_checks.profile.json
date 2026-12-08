@@ -1,0 +1,61 @@
+{
+  "name": "Positive pay issue file (CSV)",
+  "description": "Issued and voided checks for positive pay.",
+  "definition": {
+    "source": {
+      "kind": "delimited",
+      "header_rows": 1
+    },
+    "fingerprint": {
+      "required_headers": [
+        "Check Number",
+        "Amount",
+        "Issue Date",
+        "Void"
+      ]
+    },
+    "target": "positivepay.issue",
+    "field_mappings": [
+      {
+        "target": "account",
+        "expr": "trim(col('Account'))"
+      },
+      {
+        "target": "check_number",
+        "expr": "trim(col('Check Number'))"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_minor(col('Amount'))"
+      },
+      {
+        "target": "issue_date",
+        "expr": "parse_date(col('Issue Date'), 'MM/DD/YYYY')"
+      },
+      {
+        "target": "payee",
+        "expr": "trim(col('Payee'))"
+      },
+      {
+        "target": "void",
+        "expr": "upper(trim(col('Void'))) == 'Y'"
+      }
+    ],
+    "validations": [
+      {
+        "rule": "required",
+        "fields": [
+          "check_number",
+          "amount_minor"
+        ]
+      },
+      {
+        "rule": "unique",
+        "fields": [
+          "check_number"
+        ]
+      }
+    ],
+    "error_policy": "reject_rows"
+  }
+}

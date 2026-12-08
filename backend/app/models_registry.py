@@ -1,0 +1,13 @@
+"""Import every model module so Base.metadata knows all tables."""
+from app.platform import models as platform_models  # noqa: F401
+from app.modules.bank_config import models as bank_config_models  # noqa: F401
+from app.modules.reporting import models as reporting_models  # noqa: F401
+from app.modules.payments import models as payments_models  # noqa: F401
+from app.modules.mapping import models as mapping_models  # noqa: F401
+from app.modules.positivepay import models as positivepay_models  # noqa: F401
+from app.modules.admin_company import models as admin_company_models  # noqa: F401
+from app.platform import messaging as messaging_models  # noqa: F401
+from app.modules.payables import models as payables_models  # noqa: F401
+from app.modules.acks import models as acks_models  # noqa: F401
+from app.modules.channels import models as channels_models  # noqa: F401
+from app.modules.transition import models as transition_models  # noqa: F401

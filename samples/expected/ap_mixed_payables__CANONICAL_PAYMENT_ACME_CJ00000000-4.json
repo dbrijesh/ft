@@ -1,0 +1,199 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 4,
+  "control_total_minor": 2601510,
+  "records": [
+    {
+      "payment_type": "card",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 231510,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Litware Office",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "17 Pine Street",
+          "city": "Tampa",
+          "state": "FL",
+          "postal": "33602",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V2005"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "V",
+      "card": {
+        "network": "visa"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7007"
+        ]
+      },
+      "end_to_end_id": "IP-V2005",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          6
+        ]
+      }
+    },
+    {
+      "payment_type": "card",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 770000,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Proseware Labs",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "3 Lab Court",
+          "city": "Austin",
+          "state": "TX",
+          "postal": "78702",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V2006"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "V",
+      "card": {
+        "network": "visa"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7008",
+          "INV-7009"
+        ]
+      },
+      "end_to_end_id": "IP-V2006",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          7
+        ]
+      }
+    },
+    {
+      "payment_type": "card",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 94000,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Wingtip Media",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "9 Studio Lane",
+          "city": "Denver",
+          "state": "CO",
+          "postal": "80203",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V2007"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "B",
+      "card": {
+        "network": "bora"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7010"
+        ]
+      },
+      "end_to_end_id": "IP-V2007",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          8
+        ]
+      }
+    },
+    {
+      "payment_type": "card",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 1506000,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Blue Yonder Shipping",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "12 Dock Street",
+          "city": "Boston",
+          "state": "MA",
+          "postal": "02110",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V2008"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "B",
+      "card": {
+        "network": "bora"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7011"
+        ]
+      },
+      "end_to_end_id": "IP-V2008",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          9
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+@import "./theme/tokens.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 14px; }
+  body {
+    @apply bg-surface text-ink font-sans antialiased;
+    line-height: 1.45;
+  }
+  h1 { @apply text-[20px] font-semibold tracking-tight; }
+  h2 { @apply text-[18px] font-semibold; }
+  h3 { @apply text-[16px] font-semibold; }
+  ::selection { background: var(--brand-200); }
+  :focus-visible { outline: none; box-shadow: var(--focus); border-radius: 6px; }
+  a { color: var(--brand-600); }
+  p a, li a, .prose a { text-decoration: underline; }
+  * { scrollbar-width: thin; scrollbar-color: var(--brand-500) var(--surface-sunken); }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb { background: var(--brand-500); border-radius: 999px; }
+  *::-webkit-scrollbar-track { background: var(--surface-sunken); }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line-strong bg-white px-[14px] py-2 text-[14px] font-medium
+      text-ink shadow-card hover:bg-surface-alt disabled:cursor-not-allowed disabled:opacity-50;
+    min-height: 36px;
+  }
+  .btn-primary { @apply border-brand-600 bg-brand-600 text-white hover:bg-brand-700 hover:border-brand-700; }
+  .btn-danger { @apply border-bad bg-bad text-white hover:opacity-90; }
+  .btn-ghost { @apply border-transparent bg-transparent shadow-none hover:bg-surface-sunken; }
+  .btn-sm { @apply px-[10px] py-1 text-[12px]; min-height: 28px; }
+
+  .input {
+    @apply block w-full rounded-lg border border-line-strong bg-white px-3 py-2 text-[14px] text-ink placeholder:text-ink-muted;
+    min-height: 36px;
+  }
+  .input[aria-invalid="true"] { @apply border-bad; }
+  .label { @apply mb-1 block text-[12px] font-semibold text-ink-soft; }
+  .help { @apply mt-1 text-[12px] text-ink-muted; }
+  .error-text { @apply mt-1 text-[12px] text-bad; }
+
+  .card { @apply rounded-xl border border-line bg-white shadow-card; }
+  .card-header { @apply flex items-center justify-between gap-3 border-b border-line px-4 py-3; }
+  .card-title { @apply text-[14px] font-semibold; }
+  .card-body { @apply p-4; }
+
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-[2px] text-[12px] font-medium whitespace-nowrap; }
+  .tone-ok { @apply bg-ok-bg text-ok; }
+  .tone-warn { @apply bg-warn-bg text-warn; }
+  .tone-bad { @apply bg-bad-bg text-bad; }
+  .tone-info { @apply bg-info-bg text-info; }
+  .tone-neutral { @apply bg-surface-sunken text-ink-soft; }
+
+  .th { @apply bg-surface-alt px-3 py-2 text-left text-[12px] font-semibold uppercase tracking-wider text-ink-muted; }
+  .td { @apply border-b border-line px-3 py-2 align-top; }
+  .dense .td { @apply py-1; }
+
+  .skeleton { @apply rounded bg-surface-sunken; animation: shimmer 1.4s ease-in-out infinite; }
+  .fade-in { animation: fadein .45s ease both; }
+}
+
+@keyframes shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,59 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 1,
+  "control_total_minor": 3840000,
+  "records": [
+    {
+      "payment_type": "wire_domestic",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 3840000,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Tailspin Freight",
+        "routing": "503000002",
+        "account": "4401003004",
+        "address": {
+          "line1": "640 Runway Drive",
+          "city": "Omaha",
+          "state": "NE",
+          "postal": "68102",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 503"
+      },
+      "ach": {
+        "individual_id": "V2004"
+      },
+      "check": {
+        "check_number": "",
+        "memo": "Freight for Q1"
+      },
+      "wire": {
+        "obi": "Freight for Q1",
+        "charges": "SHA"
+      },
+      "record_indicator": "",
+      "card": {
+        "network": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-7006"
+        ]
+      },
+      "end_to_end_id": "IP-V2004",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          5
+        ]
+      }
+    }
+  ]
+}

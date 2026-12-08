@@ -1,0 +1,133 @@
+{
+  "name": "ERP accounts payable (CSV)",
+  "description": "Vendor payments from the ERP AP export: ACH and checks.",
+  "definition": {
+    "source": {
+      "kind": "delimited",
+      "delimiter": ",",
+      "header_rows": 1
+    },
+    "fingerprint": {
+      "required_headers": [
+        "Vendor ID",
+        "Vendor Name",
+        "Amount",
+        "Pay Date",
+        "Method"
+      ]
+    },
+    "target": "canonical_payment",
+    "field_mappings": [
+      {
+        "target": "payment_type",
+        "expr": "lookup('method_codes', upper(trim(col('Method'))), default='ach')"
+      },
+      {
+        "target": "debtor_account_ref",
+        "const": "Operating"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_minor(col('Amount'))"
+      },
+      {
+        "target": "requested_date",
+        "expr": "parse_date(col('Pay Date'), 'MM/DD/YYYY')"
+      },
+      {
+        "target": "creditor.name",
+        "expr": "trim(col('Vendor Name'))"
+      },
+      {
+        "target": "creditor.routing",
+        "expr": "trim(col('Routing'))"
+      },
+      {
+        "target": "creditor.account",
+        "expr": "trim(col('Account'))"
+      },
+      {
+        "target": "creditor.address.line1",
+        "expr": "trim(col('Address'))"
+      },
+      {
+        "target": "creditor.address.city",
+        "expr": "trim(col('City'))"
+      },
+      {
+        "target": "creditor.address.state",
+        "expr": "trim(col('State'))"
+      },
+      {
+        "target": "creditor.address.postal",
+        "expr": "trim(col('Zip'))"
+      },
+      {
+        "target": "creditor.address.country",
+        "const": "US"
+      },
+      {
+        "target": "ach.individual_id",
+        "expr": "trim(col('Vendor ID'))"
+      },
+      {
+        "target": "check.check_number",
+        "expr": "trim(col('Check No'))"
+      },
+      {
+        "target": "remittance.invoice_numbers",
+        "expr": "split(col('Invoice'), ';')"
+      },
+      {
+        "target": "end_to_end_id",
+        "expr": "concat('AP-', trim(col('Vendor ID')))"
+      }
+    ],
+    "validations": [
+      {
+        "rule": "required",
+        "fields": [
+          "creditor.name",
+          "amount_minor",
+          "requested_date"
+        ]
+      },
+      {
+        "rule": "range",
+        "field": "amount_minor",
+        "min": 1
+      },
+      {
+        "rule": "routing_valid",
+        "field": "creditor.routing",
+        "when": "payment_type == 'ach'"
+      },
+      {
+        "rule": "required",
+        "field": "creditor.account",
+        "when": "payment_type == 'ach'"
+      },
+      {
+        "rule": "required",
+        "field": "check.check_number",
+        "when": "payment_type == 'check'"
+      },
+      {
+        "rule": "business_day",
+        "field": "requested_date"
+      },
+      {
+        "rule": "unique",
+        "fields": [
+          "end_to_end_id"
+        ]
+      }
+    ],
+    "grouping": {
+      "by": [
+        "payment_type"
+      ]
+    },
+    "error_policy": "reject_rows"
+  }
+}

@@ -1,0 +1,16 @@
+[project]
+name = "thub"
+version = "1.0.0"
+description = "TreasuryHub command line tool"
+requires-python = ">=3.10"
+dependencies = ["treasuryhub-sdk>=1.0"]
+
+[project.scripts]
+thub = "thub.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["thub"]

@@ -1,0 +1,16 @@
+base_url: http://127.0.0.1:8001
+client_id: replace-with-your-client-id
+secret_file: ./secret.txt
+host_label: ERP-SERVER-01
+mode: dual_send
+remote_config_allowed: true
+pgp: false
+watch:
+  - folder: ./watch
+    pattern: "AP_*.csv"
+legacy:
+  folder: ./legacy_drop
+acks:
+  to: ./acks
+  naming: "{processor}_{filename}"
+interval_seconds: 10

@@ -1,0 +1,121 @@
+{
+  "name": "Payroll fixed width (120)",
+  "description": "Payroll file with header and trailer; produces a NACHA PPD file.",
+  "definition": {
+    "source": {
+      "kind": "fixed_width",
+      "header_rows": 1,
+      "skip_footer_rows": 1,
+      "record_prefix": "D",
+      "fixed_width_columns": [
+        {
+          "name": "rec",
+          "start": 1,
+          "length": 1
+        },
+        {
+          "name": "emp_id",
+          "start": 2,
+          "length": 10
+        },
+        {
+          "name": "name",
+          "start": 12,
+          "length": 22
+        },
+        {
+          "name": "routing",
+          "start": 34,
+          "length": 9
+        },
+        {
+          "name": "account",
+          "start": 43,
+          "length": 17
+        },
+        {
+          "name": "amount",
+          "start": 60,
+          "length": 12
+        },
+        {
+          "name": "acct_type",
+          "start": 72,
+          "length": 1
+        },
+        {
+          "name": "pay_date",
+          "start": 73,
+          "length": 8
+        }
+      ]
+    },
+    "fingerprint": {
+      "filename_pattern": "(?i)payroll"
+    },
+    "target": "nacha",
+    "field_mappings": [
+      {
+        "target": "payment_type",
+        "const": "ach"
+      },
+      {
+        "target": "debtor_account_ref",
+        "const": "Payroll"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_number(col('amount'))"
+      },
+      {
+        "target": "requested_date",
+        "expr": "parse_date(col('pay_date'), 'YYYYMMDD')"
+      },
+      {
+        "target": "creditor.name",
+        "expr": "trim(col('name'))"
+      },
+      {
+        "target": "creditor.routing",
+        "expr": "col('routing')"
+      },
+      {
+        "target": "creditor.account",
+        "expr": "trim(col('account'))"
+      },
+      {
+        "target": "ach.sec_code",
+        "const": "PPD"
+      },
+      {
+        "target": "ach.transaction_code",
+        "expr": "if(col('acct_type') == 'S', '32', '22')"
+      },
+      {
+        "target": "ach.individual_id",
+        "expr": "trim(col('emp_id'))"
+      },
+      {
+        "target": "ach.entry_description",
+        "const": "PAYROLL"
+      }
+    ],
+    "validations": [
+      {
+        "rule": "routing_valid",
+        "field": "creditor.routing"
+      },
+      {
+        "rule": "range",
+        "field": "amount_minor",
+        "min": 1
+      }
+    ],
+    "control_totals": {
+      "expect_count_from": "to_number(substr(footer_row.col(1), 2, 6))",
+      "expect_amount_from": "to_number(substr(footer_row.col(1), 8, 15))",
+      "amount_is_major_units": false
+    },
+    "error_policy": "reject_file"
+  }
+}

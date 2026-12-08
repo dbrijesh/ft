@@ -1,0 +1,6 @@
+Account,Check Number,Amount,Issue Date,Payee,Void
+Operating,50011,1099.99,02/01/2027,Fabrikam Packaging,N
+Operating,50012,845.20,02/01/2027,Litware Office,N
+Operating,50013,2500.00,02/02/2027,Wingtip Media,N
+Operating,50014,310.00,02/02/2027,Coho Materials,Y
+Operating,50015,12000.00,02/03/2027,Alpine Services,N

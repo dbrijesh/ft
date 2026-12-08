@@ -1,0 +1,57 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 1,
+  "control_total_minor": 5500,
+  "records": [
+    {
+      "payment_type": "card",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 5500,
+      "requested_date": "2026-12-16",
+      "creditor": {
+        "name": "Unknown Indicator",
+        "routing": "",
+        "account": "",
+        "address": {
+          "line1": "6 Main Street",
+          "city": "Austin",
+          "state": "TX",
+          "postal": "78701",
+          "country": "US"
+        }
+      },
+      "ach": {
+        "individual_id": "V3006"
+      },
+      "check": {
+        "check_number": "",
+        "memo": ""
+      },
+      "wire": {
+        "obi": ""
+      },
+      "record_indicator": "Q",
+      "card": {
+        "network": "visa"
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-6"
+        ]
+      },
+      "end_to_end_id": "IP-V3006",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          7
+        ]
+      }
+    }
+  ]
+}

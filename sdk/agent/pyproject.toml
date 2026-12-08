@@ -1,0 +1,16 @@
+[project]
+name = "treasuryhub-agent"
+version = "1.0.0"
+description = "Watches folders and sends files to TreasuryHub (direct, dual_send, shadow_only)"
+requires-python = ">=3.10"
+dependencies = ["treasuryhub-sdk>=1.0", "pyyaml>=6"]
+
+[project.scripts]
+treasuryhub-agent = "treasuryhub_agent.agent:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["treasuryhub_agent"]

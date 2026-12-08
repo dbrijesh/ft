@@ -1,0 +1,71 @@
+{
+  "name": "Payables JSON (invoices per payee)",
+  "description": "Sums invoices into one payment per payee; remittance lists invoice numbers.",
+  "definition": {
+    "source": {
+      "kind": "json",
+      "record_path": "$.payees[*].invoices[*]"
+    },
+    "fingerprint": {
+      "filename_pattern": "(?i)payables.*\\.json$"
+    },
+    "target": "canonical_payment",
+    "field_mappings": [
+      {
+        "target": "debtor_account_ref",
+        "const": "Operating"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_minor(col('amount'))"
+      },
+      {
+        "target": "requested_date",
+        "expr": "parse_date(col('$parent.pay_date'), 'YYYY-MM-DD')"
+      },
+      {
+        "target": "creditor.name",
+        "expr": "col('$parent.name')"
+      },
+      {
+        "target": "creditor.routing",
+        "expr": "coalesce(col('$parent.routing'), '')"
+      },
+      {
+        "target": "creditor.account",
+        "expr": "coalesce(col('$parent.account'), '')"
+      },
+      {
+        "target": "creditor.iban",
+        "expr": "coalesce(col('$parent.iban'), '')"
+      },
+      {
+        "target": "creditor.bic",
+        "expr": "coalesce(col('$parent.bic'), '')"
+      },
+      {
+        "target": "end_to_end_id",
+        "expr": "concat('PAY-', col('$parent.payee_id'))"
+      },
+      {
+        "target": "remittance.invoice_numbers",
+        "expr": "split(col('number'), ',')"
+      }
+    ],
+    "aggregate": {
+      "by": [
+        "end_to_end_id"
+      ],
+      "fields": {
+        "amount_minor": "sum_group('amount_minor')",
+        "remittance.invoice_numbers": "collect_group('remittance.invoice_numbers')"
+      }
+    },
+    "grouping": {
+      "by": [
+        "payment_type"
+      ]
+    },
+    "error_policy": "reject_rows"
+  }
+}

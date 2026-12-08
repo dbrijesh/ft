@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Upload widget example</title><script type="module" src="./treasuryhub-upload.js"></script></head>
+<body style="font-family: Inter, sans-serif; max-width: 560px; margin: 40px auto">
+  <!-- token-url is an endpoint on YOUR backend that calls the SDK and returns {"access_token", "expires_in"} -->
+  <treasuryhub-upload mailbox="integrated-payables" base-url="http://127.0.0.1:8001" token-url="/treasuryhub/token"
+                      portal-url="http://127.0.0.1:8001"></treasuryhub-upload>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+  "name": "Generic payments CSV (strict)",
+  "description": "Strict validation profile used with bad_payments.csv.",
+  "definition": {
+    "source": {
+      "kind": "delimited",
+      "header_rows": 1,
+      "skip_footer_rows": 1
+    },
+    "fingerprint": {
+      "required_headers": [
+        "Payment ID",
+        "Payee",
+        "Amount",
+        "Pay Date",
+        "Routing",
+        "Account"
+      ]
+    },
+    "target": "nacha",
+    "field_mappings": [
+      {
+        "target": "debtor_account_ref",
+        "const": "Operating"
+      },
+      {
+        "target": "amount_minor",
+        "expr": "to_minor(col('Amount'))"
+      },
+      {
+        "target": "requested_date",
+        "expr": "parse_date(col('Pay Date'), 'MM/DD/YYYY')"
+      },
+      {
+        "target": "creditor.name",
+        "expr": "trim(col('Payee'))"
+      },
+      {
+        "target": "creditor.routing",
+        "expr": "trim(col('Routing'))"
+      },
+      {
+        "target": "creditor.account",
+        "expr": "trim(col('Account'))"
+      },
+      {
+        "target": "end_to_end_id",
+        "expr": "trim(col('Payment ID'))"
+      }
+    ],
+    "validations": [
+      {
+        "rule": "required",
+        "fields": [
+          "amount_minor",
+          "requested_date"
+        ]
+      },
+      {
+        "rule": "routing_valid",
+        "field": "creditor.routing"
+      },
+      {
+        "rule": "business_day",
+        "field": "requested_date"
+      },
+      {
+        "rule": "unique",
+        "fields": [
+          "end_to_end_id"
+        ]
+      }
+    ],
+    "control_totals": {
+      "expect_amount_from": "to_number(replace(footer_row.col(3), ',', ''))",
+      "amount_is_major_units": true
+    },
+    "error_policy": "hold_for_review"
+  }
+}

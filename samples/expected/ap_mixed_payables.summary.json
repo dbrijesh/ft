@@ -1,0 +1,17 @@
+{
+  "rows_read": 8,
+  "records": 8,
+  "accepted": 8,
+  "rejected": 0,
+  "control": {
+    "record_count": 8,
+    "rows_read": 8,
+    "amount_total_minor": 7125825,
+    "expected_count": null,
+    "expected_amount_minor": null,
+    "count_ok": true,
+    "amount_ok": true
+  },
+  "fatal": null,
+  "issues": []
+}

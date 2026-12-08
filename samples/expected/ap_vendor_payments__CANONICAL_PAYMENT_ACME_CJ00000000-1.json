@@ -1,0 +1,181 @@
+{
+  "file_ref": "CJ00000000",
+  "run_id": "00000000-0000-0000-0000-00000000samp",
+  "profile_version": 1,
+  "created": "2026-12-03T09:30:00",
+  "record_count": 4,
+  "control_total_minor": 4906055,
+  "records": [
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 1245000,
+      "requested_date": "2027-02-10",
+      "creditor": {
+        "name": "Northwind Supply",
+        "routing": "501000004",
+        "account": "4401002001",
+        "address": {
+          "line1": "100 Market Street",
+          "city": "Austin",
+          "state": "TX",
+          "postal": "78701",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 501"
+      },
+      "ach": {
+        "individual_id": "V1001",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5001",
+          "INV-5002"
+        ]
+      },
+      "end_to_end_id": "AP-V1001",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          2
+        ]
+      }
+    },
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 321055,
+      "requested_date": "2027-02-10",
+      "creditor": {
+        "name": "Contoso Parts",
+        "routing": "502000003",
+        "account": "4401002002",
+        "address": {
+          "line1": "22 Harbor Road",
+          "city": "Denver",
+          "state": "CO",
+          "postal": "80202",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 502"
+      },
+      "ach": {
+        "individual_id": "V1002",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5003"
+        ]
+      },
+      "end_to_end_id": "AP-V1002",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          3
+        ]
+      }
+    },
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 2780000,
+      "requested_date": "2027-02-11",
+      "creditor": {
+        "name": "Tailspin Freight",
+        "routing": "503000002",
+        "account": "4401002004",
+        "address": {
+          "line1": "640 Runway Drive",
+          "city": "Omaha",
+          "state": "NE",
+          "postal": "68102",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 503"
+      },
+      "ach": {
+        "individual_id": "V1004",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5005",
+          "INV-5006",
+          "INV-5007"
+        ]
+      },
+      "end_to_end_id": "AP-V1004",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          5
+        ]
+      }
+    },
+    {
+      "payment_type": "ach",
+      "debtor_account_ref": "9000000001",
+      "amount_minor": 560000,
+      "requested_date": "2027-02-12",
+      "creditor": {
+        "name": "Proseware Labs",
+        "routing": "501000004",
+        "account": "4401002006",
+        "address": {
+          "line1": "3 Lab Court",
+          "city": "Austin",
+          "state": "TX",
+          "postal": "78702",
+          "country": "US"
+        },
+        "bank_name": "Synthetic bank 501"
+      },
+      "ach": {
+        "individual_id": "V1006",
+        "sec_code": "CCD",
+        "transaction_code": "22"
+      },
+      "check": {
+        "check_number": ""
+      },
+      "remittance": {
+        "invoice_numbers": [
+          "INV-5009"
+        ]
+      },
+      "end_to_end_id": "AP-V1006",
+      "record_type": "payment",
+      "currency": "USD",
+      "debtor_account_id": "acct-operating",
+      "debtor_account_ref_mask": "\u2022\u2022\u2022\u20220001",
+      "source": {
+        "rows": [
+          7
+        ]
+      }
+    }
+  ]
+}

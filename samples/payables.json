@@ -1,0 +1,60 @@
+{
+  "batch": {
+    "id": "AP-2027-0210",
+    "company": "ACME",
+    "currency": "USD"
+  },
+  "payees": [
+    {
+      "payee_id": "NW01",
+      "name": "Northwind Supply",
+      "routing": "501000004",
+      "account": "5501000001",
+      "pay_date": "2027-02-10",
+      "invoices": [
+        {
+          "number": "N-100",
+          "amount": 1200.0
+        },
+        {
+          "number": "N-101",
+          "amount": 845.5
+        },
+        {
+          "number": "N-102",
+          "amount": 2000.0
+        }
+      ]
+    },
+    {
+      "payee_id": "CP02",
+      "name": "Contoso Parts",
+      "routing": "502000003",
+      "account": "5501000002",
+      "pay_date": "2027-02-10",
+      "invoices": [
+        {
+          "number": "C-200",
+          "amount": 3999.99
+        }
+      ]
+    },
+    {
+      "payee_id": "SL03",
+      "name": "Synthetische Lieferant GmbH",
+      "bic": "ZZDEDEFFXXX",
+      "iban": "DE19ZZBK00000000123456",
+      "pay_date": "2027-02-11",
+      "invoices": [
+        {
+          "number": "S-300",
+          "amount": 10000.0
+        },
+        {
+          "number": "S-301",
+          "amount": 2500.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* Design tokens (DESIGN.md section 2). Change these to re-brand. */
+:root {
+  --brand-50:#f1faf0;  --brand-100:#ddf4db; --brand-200:#bde8b8; --brand-300:#94d98d; --brand-400:#6fca66;
+  --brand-500:#54b848;
+  --brand-600:#2f7d27;
+  --brand-700:#2d7326; --brand-800:#265d21; --brand-900:#1f4a1c;
+
+  --ink:#1c2b1a; --ink-soft:#3a4940; --ink-muted:#5e6b5c;
+
+  --line:#e3e9e5; --line-strong:#c9d3cd;
+  --surface:#ffffff; --surface-alt:#f6f9f7; --surface-sunken:#eef3f0;
+
+  --ok:#1f7a2c;   --ok-bg:#e6f5e8;
+  --warn:#8a5a00; --warn-bg:#fff3d6;
+  --bad:#b3261e;  --bad-bg:#fde8e6;
+  --info:#1d5fa8; --info-bg:#e5effa;
+
+  --slate-header:#2b3440;
+  --focus:0 0 0 3px rgba(84,184,72,.45);
+  --gutter:16px; --radius:.5rem;
+}
