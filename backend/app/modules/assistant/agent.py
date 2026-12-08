@@ -141,7 +141,9 @@ def rule_answer(results: list[dict]) -> str:
             parts.append(f"{r['title']}: {len(d['rows'])} rows" + (f", led by {first.get(x)}." if x and x in first else "."))
         else:
             parts.append(f"{r['title']}: no data for this period.")
-    return " ".join(parts) or "I could not find data for that question."
+    if len(parts) > 1:
+        return "\n".join("- " + p for p in parts)
+    return parts[0] if parts else "I could not find data for that question."
 
 
 async def answer(question: str, results: list[dict]) -> tuple[str, str]:
@@ -151,13 +153,17 @@ async def answer(question: str, results: list[dict]) -> tuple[str, str]:
         return text, "rules"
     compact = [{"title": r.get("title"), "kpi": (r.get("data") or {}).get("kpi"), "rows": (r.get("data") or {}).get("rows", [])[:8],
                 "error": r.get("error")} for r in results]
-    out = await client.complete("assistant_answer", "Answer the treasury user's question in at most three plain sentences, using only the "
-                                "numbers given. Sentence case, no exclamation marks, no emoji. If data is missing, say so.",
+    out = await client.complete("assistant_answer", "Answer the treasury user's question using only the numbers given. " + FORMAT_RULES + " If data is missing, say so.",
                                 json.dumps({"question": question, "results": compact}, default=str), json_mode=False)
-    return ((out or "").strip()[:800] or text), ("ai" if out else "rules")
+    return ((out or "").strip()[:1400].rsplit("\n", 1)[0] if len((out or "").strip()) > 1400 else (out or "").strip() or text), ("ai" if out else "rules")
 
 
 # ======================================================================= agentic mode
+FORMAT_RULES = ("Format the answer for easy reading: first one short sentence that answers the question with the key figure. Then at most six "
+                "lines, each starting with '- ', one item per line (a name and its amount, for example '- **Operating 5 ••••2449:** $9,133,473.63'). "
+                "Write amounts with a $ sign and thousands separators, and **bold** the names and key figures. Put any caution, such as mixed currencies "
+                "or rows not shown, in one last line that starts with 'Note: '. No headings, tables or emoji, no exclamation marks, sentence case. Amounts are USD "
+                "unless a row says otherwise.")
 MAX_ROUNDS = 5
 MAX_WIDGETS = 6
 
@@ -206,9 +212,9 @@ async def run_agent(session: AsyncSession, principal: Principal, question: str, 
         return None
     system = ("You are a treasury analyst inside a bank's cash management portal. Answer the user's question by calling the tools: they read the "
               "user's own data and change nothing. Call several tools, or the same tool with different periods, when it helps; look at the results "
-              "before deciding what to do next. For each call pick the chart that shows the result best. Then answer in at most four plain sentences "
-              "using only numbers the tools returned; say what you could not find. Sentence case, no exclamation marks, no emoji, no markdown. "
-              "Amounts are in USD. Today is " + local_today().isoformat() + ". If the question is not about the user's treasury data, say what you can help with.")
+              "before deciding what to do next. For each call pick the chart that shows the result best. Use only numbers the tools returned; "
+              "say what you could not find. " + FORMAT_RULES + " Today is " + local_today().isoformat() +
+              ". If the question is not about the user's treasury data, say what you can help with.")
     messages: list[dict] = [{"role": "system", "content": system}, *_history_messages(history), {"role": "user", "content": _mask_light(question)}]
     defs = _tool_defs(tools)
     widgets: list[dict] = []
@@ -244,8 +250,10 @@ async def run_agent(session: AsyncSession, principal: Principal, question: str, 
     if final is None:
         msg = await client.chat("assistant_agent", messages + [{"role": "user", "content": "Answer now using what you have found."}], None)
         final = ((msg or {}).get("content") or "").strip()
-    text = (final or rule_answer(widgets)).replace("**", "")
-    return {"widgets": widgets, "answer": text[:900], "steps": steps}
+    text = (final or rule_answer(widgets)).strip()
+    if len(text) > 1400:  # keep whole lines
+        text = text[:1400].rsplit("\n", 1)[0]
+    return {"widgets": widgets, "answer": text, "steps": steps}
 
 
 async def ask(session: AsyncSession, principal: Principal, question: str, history: list[dict]) -> dict:

@@ -167,6 +167,16 @@ export function LookupsPage() {
               </tbody>
             </table>
             <button className="btn btn-sm" onClick={() => setEdit({ ...edit, rows: [...edit.rows, { key: "", value: "" }] })}><Plus size={14} aria-hidden /> Add row</button>
+            <label className="btn btn-sm cursor-pointer">Import from CSV
+              <input type="file" accept=".csv,.txt" className="sr-only" aria-label="Import lookup rows from a CSV file" onChange={async (e) => {
+                const f = e.target.files?.[0]; e.target.value = ""; if (!f) return;
+                const lines = (await f.text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+                const rows = lines.map((l) => { const i = l.indexOf(","); return i < 0 ? { key: l, value: "" } : { key: l.slice(0, i).trim().replace(/^"|"$/g, ""), value: l.slice(i + 1).trim().replace(/^"|"$/g, "") }; })
+                  .filter((r, i) => !(i === 0 && r.key.toLowerCase() === "key" && r.value.toLowerCase() === "value"));
+                setEdit((cur: any) => ({ ...cur, rows: [...cur.rows.filter((r: any) => r.key !== "" || r.value !== ""), ...rows] }));
+                toast(`${rows.length} rows added. Check them, then save.`);
+              }} />
+            </label>
             {edit.history?.length > 0 && <Alert tone="info">{edit.history.length} earlier version(s) are kept in the history.</Alert>}
           </div>
         )}

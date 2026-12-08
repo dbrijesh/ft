@@ -159,3 +159,9 @@ One line each, newest at the bottom of each section. See SPEC.md for requirement
   `list_payments`. The API key is read from `backend/.env` only (the root `.env` is an example file).
 - **Easy switch** (`/switch`, `app/modules/transition/switch.py`): a no-install route for non-technical customers. Column choices are notes
   for the bank stored on the case, never changes to a mapping; practice runs reuse shadow runs, so nothing is sent.
+
+## Assistant answer format, vault upload, sample files (2026-12-08)
+- The assistant now answers with one lead sentence, "- " lines and an optional "Note:" line. The UI renders only paragraphs, lists and **bold** as plain text nodes (never HTML), so model output cannot inject markup.
+- File vault accepts uploads: 25 MB per file, 200 MB per vault, program types refused, virus scan, audit entries `vault.upload` and `vault.upload_blocked`.
+- Lookup tables can import rows from a CSV in the editor (rows are added for review, saved only on Save).
+- `samples/quickstart/` holds working sample files for each feature; `make_samples.py` regenerates them with a future business day.

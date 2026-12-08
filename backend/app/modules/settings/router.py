@@ -4,7 +4,7 @@ from __future__ import annotations
 import secrets
 from datetime import timedelta
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, File, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, select
@@ -210,6 +210,41 @@ async def vault(principal: Principal = Depends(current_principal), session: Asyn
                                                            StoredFile.purged_at.is_(None)).order_by(StoredFile.created_at.desc()).limit(500))).scalars().all()
     used = sum(f.size for f in rows)
     return {"files": [storage.serialize_file(f) for f in rows], "used": used, "quota": VAULT_QUOTA}
+
+
+VAULT_MAX_FILE = 25 * 1024 * 1024
+VAULT_BLOCKED = {"exe", "bat", "cmd", "com", "scr", "msi", "dll", "js", "vbs", "ps1", "jar", "sh", "apk"}
+
+
+@router.post("/vault")
+async def vault_upload(file: UploadFile = File(...), principal: Principal = Depends(current_principal),
+                       session: AsyncSession = Depends(get_session)):
+    """Put a file of your own in your vault. Scanned for threats, limited by size, type and your space."""
+    name = (file.filename or "").replace("\\", "/").split("/")[-1].strip()[:200]
+    if not name:
+        raise ValidationFailed("The file needs a name.")
+    ext = name.rsplit(".", 1)[-1].lower() if "." in name else ""
+    if ext in VAULT_BLOCKED:
+        raise ValidationFailed(f"Files of type .{ext} cannot be stored in the vault.")
+    data = await file.read()
+    if not data:
+        raise ValidationFailed("That file is empty.")
+    if len(data) > VAULT_MAX_FILE:
+        raise ValidationFailed("Files must be 25 MB or smaller.")
+    used = (await session.execute(select(func.coalesce(func.sum(StoredFile.size), 0)).where(
+        StoredFile.vault_user_id == principal.id, StoredFile.in_vault.is_(True), StoredFile.purged_at.is_(None)))).scalar_one()
+    if used + len(data) > VAULT_QUOTA:
+        raise ValidationFailed("There is not enough space left in your vault. Delete some files first.")
+    status, detail = storage.scan(data)
+    if status != "clean":
+        await audit.record(session, "vault.upload_blocked", summary=f"Blocked {name} from the file vault: {detail}", outcome="failure")
+        await session.commit()  # keep the audit entry; the error below would roll it back
+        raise ValidationFailed(f"The file was blocked. {detail}")
+    f = await storage.store_bytes(session, data, name, owner_scope=f"user:{principal.id}", company_id=principal.company_id, kind="upload",
+                                  vault_user_id=principal.id)
+    await audit.record(session, "vault.upload", entity_type="stored_file", entity_id=f.id, company_id=principal.company_id,
+                       summary=f"Uploaded {name} to the file vault ({len(data)} bytes)")
+    return storage.serialize_file(f)
 
 
 @router.get("/vault/{fid}")

@@ -106,7 +106,7 @@ async def test_agent_mode_calls_tools_in_a_loop_and_respects_entitlements(app, a
     monkeypatch.setattr(LLMClient, "chat", fake_chat)
     tr = await as_user("acme.approver")
     r = await tr.ok("post", "/api/assistant/ask", json={"question": "List my recent payments"})
-    assert r["plan_source"] == "agent" and r["answer"] == "You have payments listed above."
+    assert r["plan_source"] == "agent" and r["answer"] == "**You have** payments listed above."
     assert [w["tool"] for w in r["widgets"]] == ["list_payments"] and r["widgets"][0]["chart"] == "table"
     assert [(s["tool"], s["ok"]) for s in r["steps"]] == [("list_payments", True), ("migration_status", False)], "a bank-only tool is refused for a client user"
     tool_msgs = [m for m in seen[-1] if m["role"] == "tool"]

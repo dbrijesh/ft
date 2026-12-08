@@ -12,6 +12,26 @@ export type Widget = { index?: number; tool: string; args: Record<string, any>; 
 type Turn = { question: string; answer?: string; widgets: Widget[]; plan_source?: string; answer_source?: string; steps?: { tool: string; title: string; args: Record<string, any>; ok: boolean }[]; pending?: boolean; failed?: string };
 const CHART_LABEL: Record<string, string> = { kpi: "Number", bar: "Bar", line: "Line", table: "Table" };
 
+
+/** Answer text: a lead line, "- " lines as a list, **bold**, and a muted "Note:" line. Plain text only, never HTML. */
+function Bold({ text }: { text: string }) {
+  return <>{text.split(/(\*\*[^*]+\*\*)/g).map((p, i) => (p.startsWith("**") && p.endsWith("**") && p.length > 4 ? <strong key={i}>{p.slice(2, -2)}</strong> : <span key={i}>{p}</span>))}</>;
+}
+export function AnswerText({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const out: React.ReactNode[] = [];
+  let items: string[] = [];
+  const flush = (k: number) => { if (items.length) { out.push(<ul key={`l${k}`} className="my-2 list-disc space-y-1 pl-5">{items.map((it, i) => <li key={i}><Bold text={it} /></li>)}</ul>); items = []; } };
+  lines.forEach((l, i) => {
+    if (/^[-*] /.test(l)) { items.push(l.slice(2)); return; }
+    flush(i);
+    out.push(/^note:/i.test(l) ? <p key={i} className="mt-2 rounded-md bg-surface-sunken px-3 py-2 text-[13px] text-ink-muted"><Bold text={l} /></p>
+      : <p key={i} className={i === 0 ? "text-[15px]" : "mt-2"}><Bold text={l} /></p>);
+  });
+  flush(lines.length);
+  return <div className="space-y-0">{out}</div>;
+}
+
 const fmt = (v: any) => (typeof v === "number" ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : String(v ?? ""));
 
 /** One assistant widget: a KPI, bar, line or table over the rows the tool returned. Shared by the assistant and the dashboard. */
@@ -107,7 +127,12 @@ export function AssistantPage() {
               <div className="ml-auto w-fit max-w-[80%] rounded-lg bg-brand-50 px-3 py-2 text-[14px]">{t.question}</div>
               {t.pending && <Skeleton rows={3} />}
               {t.failed && <Alert tone="bad" title="That did not work">{t.failed}</Alert>}
-              {t.answer && <p className="max-w-3xl text-[14px]">{t.answer} <Badge toneName="neutral" label={t.plan_source === "agent" ? "Agent" : t.plan_source === "ai" ? "AI" : "Rules"} /></p>}
+              {t.answer && (
+                <div className="max-w-3xl rounded-lg border border-line bg-white p-4 text-[14px]">
+                  <AnswerText text={t.answer} />
+                  <div className="mt-2"><Badge toneName="neutral" label={t.plan_source === "agent" ? "Agent" : t.plan_source === "ai" ? "AI" : "Rules"} /></div>
+                </div>
+              )}
               {!!t.steps?.length && (
                 <details className="max-w-3xl text-[13px] text-ink-muted">
                   <summary className="cursor-pointer">How I got this ({t.steps.length} {t.steps.length === 1 ? "lookup" : "lookups"})</summary>

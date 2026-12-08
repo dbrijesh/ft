@@ -1,0 +1,4 @@
+Payee,Amount,Date,Method
+Northwind Supply,4250.00,2026-12-09,ACH
+Contoso Parts,1980.40,2026-12-09,ACH
+Tailspin Freight,38400.00,2026-12-09,WIRE

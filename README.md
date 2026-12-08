@@ -144,3 +144,7 @@ docs/              SPEC.md, DESIGN.md, DECISIONS.md
 ```
 
 API docs are at http://localhost:8000/api/docs while the app runs.
+
+## Sample files
+
+`samples/quickstart/` has small working files and plain instructions for Send a payment file, Easy switch, Moving to TreasuryHub, Secure file transfer, lookup tables and the file vault. Run `python samples/quickstart/make_samples.py` to refresh the dates. Menu descriptions are in `docs/MENU.md`.

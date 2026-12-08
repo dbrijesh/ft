@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Copy, Trash2 } from "lucide-react";
-import { del, download, get, post, put } from "@/lib/api/client";
+import { Copy, Trash2, Upload } from "lucide-react";
+import { del, download, get, post, put, upload } from "@/lib/api/client";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { bytes, dateTime, humanize, money } from "@/lib/format";
 import { Alert, Badge, Card, ErrorBox, PageHeader, Skeleton } from "@/components/ui/Layout";
@@ -182,12 +182,19 @@ export function VaultPage() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["vault"], queryFn: () => get<any>("/settings/vault") });
   const [rm, setRm] = useState<any>(null);
+  const up = useMutation({
+    mutationFn: (f: File) => { const d = new FormData(); d.append("file", f); return upload<any>("/settings/vault", d); },
+    onSuccess: (r) => { toast(`${r.name} is in your vault.`); qc.invalidateQueries({ queryKey: ["vault"] }); },
+    onError: (e: any) => toast(e.message || "The upload failed.", "bad") });
   if (q.isLoading) return <Skeleton rows={6} />;
   if (q.isError) return <ErrorBox error={q.error} />;
   const pct = q.data.quota ? Math.min(100, Math.round((q.data.used / q.data.quota) * 100)) : 0;
   return (
     <>
-      <PageHeader title="File vault" subtitle="Reports and exports saved for you. Files are removed after their retention date." />
+      <PageHeader title="File vault" subtitle="Reports and exports saved for you, and files you add yourself. Files are removed after their retention date."
+        actions={<label className="btn btn-primary cursor-pointer"><Upload size={14} aria-hidden /> {up.isPending ? "Uploading..." : "Upload a file"}
+          <input type="file" className="sr-only" aria-label="Upload a file to your vault" disabled={up.isPending}
+            onChange={(e) => { const f = e.target.files?.[0]; if (f) up.mutate(f); e.target.value = ""; }} /></label>} />
       <Card className="mb-4">
         <div className="flex items-center justify-between text-[13px]"><span>{bytes(q.data.used)} of {bytes(q.data.quota)} used</span><span className="num">{pct}%</span></div>
         <div className="mt-2 h-2 rounded-full bg-surface-sunken" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Vault space used">
@@ -195,7 +202,7 @@ export function VaultPage() {
         </div>
       </Card>
       <Card bodyClass="">
-        <SimpleTable caption="Files" rows={q.data.files} empty="No files yet. Reports you run or schedule are saved here."
+        <SimpleTable caption="Files" rows={q.data.files} empty="No files yet. Upload one, or run or schedule a report."
           columns={[
             { key: "name", header: "File" }, { key: "kind", header: "Kind", cell: (f) => humanize(f.kind) },
             { key: "size", header: "Size", align: "right", cell: (f) => bytes(f.size) }, { key: "created_at", header: "Created", cell: (f) => dateTime(f.created_at) },
