@@ -192,3 +192,7 @@ else approves them.
 
 **Who can see our files?** People at your company with the right roles, and the bank staff who support you. Every action is
 recorded in the audit log.
+
+## Try the agent with the sample files
+
+The agent is a small program on your own computer that watches a folder; there is no agents folder inside the website. Create a working folder with `watch`, `legacy_drop` and `acks` inside it, download the agent package from card 1, create an API client (My Settings, Devices and access) with the scopes `ip.file.upload`, `ip.file.view`, `ip.ack.view` and `settings.sdk.manage`, put its secret alone in `secret.txt`, set `mode: shadow_only` in `agent.yaml`, run `pip install ./python ./agent`, copy the sample `AP_*.csv` files into `watch`, and run `treasuryhub-agent --config agent.yaml --once`. The full steps are in `samples/quickstart/README.md`.

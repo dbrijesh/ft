@@ -1,0 +1,4 @@
+Vendor ID,Vendor Name,Amount,Pay Date,Method,Rec Ind,Routing,Account,Check No,Address,City,State,Zip,Invoice,Memo
+V2001,Northwind Supply,"$4,250.00",12/10/2026,ACH,,123456789,4401003001,,100 Market Street,Austin,TX,78701,INV-121001;INV-121002,
+V2002,Contoso Parts,not an amount,12/10/2026,ACH,,502000003,4401003002,,22 Harbor Road,Denver,CO,80202,INV-121003,
+V2003,Fabrikam Packaging,$612.75,12/10/2026,CHK,,,,712101,8 Elm Avenue,Boston,MA,02108,INV-121004,Packaging

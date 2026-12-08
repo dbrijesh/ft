@@ -24,3 +24,12 @@ async def test_vault_refuses_programs_empty_files_and_viruses(app, as_user):
     assert (await me.post("/api/settings/vault", files={"file": ("empty.txt", io.BytesIO(b""), "text/plain")})).status_code == 422
     bad = await me.post("/api/settings/vault", files={"file": ("test.txt", io.BytesIO(EICAR), "text/plain")})
     assert bad.status_code == 422 and "blocked" in bad.text
+
+
+def test_journey_of_an_unsubmitted_file_shows_the_road_ahead():
+    from types import SimpleNamespace
+    from app.modules.payables.service import journey
+    pf = SimpleNamespace(file_name="payments.csv", status="review")
+    j = journey(pf, [], [], [], {}, {})
+    assert len(j["nodes"]) > 1 and j["nodes"][0]["label"] == "payments.csv"
+    assert all(n["status"] == "pending" for n in j["nodes"][1:]) and len(j["edges"]) == len(j["nodes"]) - 1

@@ -1,0 +1,3 @@
+Hello from Acme Manufacturing.
+This is a sample text file for TreasuryHub secure file transfer.
+Nothing in it is real.

@@ -649,6 +649,15 @@ def journey(pf: PaymentFile | None, payments: list[Payment], outbound: list[Outb
     src_id = "source"
     nodes.append({"id": src_id, "type": "source", "label": pf.file_name if pf else "Payments", "status": "done",
                   "data": {"items": len(payments), "total": sum(p.amount for p in payments), "status": pf.status if pf else None}})
+    if not payments and pf is not None:
+        # Nothing is created until the file is submitted: show the road ahead so the picture is not a lone box.
+        steps = [("lane", "next:submit", "Submit and approve", "pending"), ("outbound", "next:build", "Outgoing files are built", "pending"),
+                 ("processor", "next:send", "Sent to the processors", "pending"), ("ack", "next:ack", "Bank acknowledgements", "pending")]
+        prev = src_id
+        for typ, nid, label, st in steps:
+            nodes.append({"id": nid, "type": typ, "label": label, "status": st, "data": {"count": 0, "total": 0, "statuses": {}, "preview": True}})
+            edges.append({"source": prev, "target": nid, "status": st})
+            prev = nid
     lanes: dict[str, list[Payment]] = defaultdict(list)
     for p in payments:
         lanes[route_key(p)].append(p)
